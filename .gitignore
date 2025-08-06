@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Virtual Environments
+env/
+venv/
+
+# Django stuff
+*.log
+*.pot
+*.pyc
+*.pyo
+*.db
+db.sqlite3
+media/
+staticfiles/
+
+# VS Code
+.vscode/
+
+# Mac/Linux/Windows system files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+
+# Migrations
+*/migrations/__pycache__/
+*/migrations/*.pyc
+*/migrations/*.pyo
+*/migrations/*.pyd
+*/migrations/*.db
+*/migrations/*.sqlite3
+*/migrations/*.log
+*/migrations/*.json
+*/migrations/*.zip
+*/migrations/*.tar.gz
+*/migrations/*.tar.bz2
+*/migrations/*.bak
+*/migrations/*.swp
+*/migrations/*.swo
+*/migrations/*.tmp
+*/migrations/.DS_Store
+*/migrations/env/
+*/migrations/venv/
+*/migrations/*.py

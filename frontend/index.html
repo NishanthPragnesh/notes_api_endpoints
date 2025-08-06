@@ -1,0 +1,63 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes App</title>
+</head>
+<body>
+    <h1>Notes</h1>
+
+    <form id="noteForm">
+        <input type="text" id="title" placeholder="Note title" required>
+        <input type="text" id="content" placeholder="Note content" required>
+        <button type="submit">Add Note</button>
+    </form>
+
+    <ul id="notesList"></ul>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:8000/api/notes/';
+
+        async function fetchNotes() {
+            const response = await fetch(API_URL);
+            const notes = await response.json();
+            const notesList = document.getElementById('notesList');
+            notesList.innerHTML = '';
+            notes.forEach(note => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${note.title}</strong>: ${note.content}
+                    <button onclick="deleteNote(${note.id})">Delete</button>
+                `;
+                notesList.appendChild(li);
+            });
+        }
+
+        async function addNote(e) {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            const content = document.getElementById('content').value;
+
+            await fetch(API_URL + 'add/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, content })
+            });
+
+            document.getElementById('noteForm').reset();
+            fetchNotes();
+        }
+
+        async function deleteNote(id) {
+            await fetch(API_URL + 'delete/' + id + '/', {
+                method: 'DELETE'
+            });
+            fetchNotes();
+        }
+
+        document.getElementById('noteForm').addEventListener('submit', addNote);
+
+        fetchNotes(); // initial load
+    </script>
+</body>
+</html>
